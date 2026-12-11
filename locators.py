@@ -8,20 +8,16 @@ class HeaderLocators:
 
 class ConstructorLocators:
     HEADING = (By.CSS_SELECTOR, 'section[class*="BurgerIngredients_ingredients__"] > h1')
-    FIRST_BUN = (
-        By.XPATH,
-        "(//h2[normalize-space()='Булки']/following-sibling::ul[1]"
-        "//a[starts-with(@href, '/ingredient/')])[1]",
+    BUN = (
+        By.CSS_SELECTOR,
+        'a[href^="/ingredient/"]:has(img[alt="Краторная булка N-200i"])',
     )
-    FIRST_SAUCE = (
-        By.XPATH,
-        "(//h2[normalize-space()='Соусы']/following-sibling::ul[1]"
-        "//a[starts-with(@href, '/ingredient/')])[1]",
-    )
+    SAUCE_CARD = 'a[href^="/ingredient/"]:has(img[alt="Соус фирменный Space Sauce"])'
+    SAUCE = (By.CSS_SELECTOR, SAUCE_CARD)
     INGREDIENT_IMAGE = (By.CSS_SELECTOR, "img")
     SAUCE_COUNTER = (
-        FIRST_SAUCE[0],
-        FIRST_SAUCE[1] + "//p[contains(@class, 'counter__num__')]",
+        By.CSS_SELECTOR,
+        SAUCE_CARD + ' p[class*="counter__num__"]',
     )
     DROP_ZONE = (
         By.CSS_SELECTOR,
@@ -46,9 +42,9 @@ class ModalLocators:
         By.CSS_SELECTOR,
         'section[class*="Modal_modal_opened__"] [class*="Modal_modal__contentBox__"] > p',
     )
-    NUTRITION_LABELS = (
+    NUTRITION_FIELDS = (
         By.CSS_SELECTOR,
-        'section[class*="Modal_modal_opened__"] [class*="Modal_modal__statsList__"] li > p:first-child',
+        'section[class*="Modal_modal_opened__"] [class*="Modal_modal__statsList__"] li > p',
     )
     CLOSE = (
         By.CSS_SELECTOR,
@@ -57,7 +53,7 @@ class ModalLocators:
     ORDER_NUMBER = (
         By.XPATH,
         "//section[contains(@class, 'Modal_modal_opened__')]"
-        "//p[normalize-space()='идентификатор заказа']/preceding-sibling::h2[1]",
+        "//h2[contains(@class, 'Modal_modal__title_shadow__')]",
     )
 
 
@@ -69,9 +65,12 @@ class LoginLocators:
 
 class FeedLocators:
     HEADING = (By.CSS_SELECTOR, '[class*="OrderFeed_orderFeed__"] > h1')
-    COUNTER_UNDER_LABEL = (By.XPATH, "//p[normalize-space()='{label}']/following-sibling::p[1]")
+    COUNTER_UNDER_LABEL = (
+        By.XPATH,
+        "//div[p[normalize-space()='{label}']]/p[contains(@class, 'OrderFeed_number__')]",
+    )
     IN_PROGRESS_NUMBER = (
         By.XPATH,
-        "//p[normalize-space()='В работе:']/following-sibling::ul[2]"
+        "//div[p[normalize-space()='В работе:']]/ul[contains(@class, 'OrderFeed_orderListReady__')]"
         "/li[number(normalize-space())={number}]",
     )

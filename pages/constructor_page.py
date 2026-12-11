@@ -12,14 +12,14 @@ class ConstructorPage(BasePage):
     def heading(self):
         return self.wait.until(ec.visibility_of_element_located(Constructor.HEADING)).text
 
-    @allure.step("Прочитать название первой булочки")
+    @allure.step("Прочитать название булочки")
     def bun_name(self):
-        card = self.wait.until(ec.visibility_of_element_located(Constructor.FIRST_BUN))
+        card = self.wait.until(ec.visibility_of_element_located(Constructor.BUN))
         return card.find_element(*Constructor.INGREDIENT_IMAGE).get_attribute("alt")
 
-    @allure.step("Открыть карточку первой булочки")
+    @allure.step("Открыть карточку булочки")
     def open_bun_details(self):
-        self.click(Constructor.FIRST_BUN)
+        self.click(Constructor.BUN)
 
     @allure.step("Прочитать заголовок окна ингредиента")
     def ingredient_dialog_title(self):
@@ -28,8 +28,9 @@ class ConstructorPage(BasePage):
     @allure.step("Прочитать название и характеристики ингредиента")
     def ingredient_details(self):
         name = self.wait.until(ec.visibility_of_element_located(Modal.INGREDIENT_NAME)).text
-        labels = self.wait.until(ec.visibility_of_all_elements_located(Modal.NUTRITION_LABELS))
-        return name, tuple(label.text for label in labels)
+        fields = self.wait.until(ec.visibility_of_all_elements_located(Modal.NUTRITION_FIELDS))
+        texts = [field.text for field in fields]
+        return name, tuple(text for text in texts if not text.isdecimal())
 
     @allure.step("Закрыть окно ингредиента крестиком")
     def close_ingredient_dialog(self):
@@ -78,12 +79,12 @@ class ConstructorPage(BasePage):
     @allure.step("Добавить булочку")
     def add_bun(self):
         name = self.bun_name()
-        self._drag_to_basket(Constructor.FIRST_BUN)
+        self._drag_to_basket(Constructor.BUN)
         self.wait.until(ec.text_to_be_present_in_element(Constructor.BUN_IN_BASKET, name))
 
     @allure.step("Добавить соус")
     def add_sauce(self):
-        self._drag_to_basket(Constructor.FIRST_SAUCE)
+        self._drag_to_basket(Constructor.SAUCE)
         self.wait.until(ec.visibility_of_element_located(Constructor.FILLING_IN_BASKET))
 
     @allure.step("Прочитать счётчик соуса")
